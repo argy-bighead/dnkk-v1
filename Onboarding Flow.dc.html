@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin:0; padding:0; background:#F3F1EC; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#17362C; text-decoration:none; }
+  a:hover { color:#0E241C; text-decoration:underline; }
+  input, select, textarea, button { font-family:'IBM Plex Sans', system-ui, sans-serif; }
+  input::placeholder, textarea::placeholder { color:#B4AE9F; }
+  [data-shell] { display:grid; grid-template-columns:280px minmax(0,1fr); }
+  [data-cols] { display:grid; grid-template-columns:minmax(0,1fr) 296px; gap:44px; align-items:start; }
+  @media (max-width: 1160px) { [data-cols] { grid-template-columns:minmax(0,1fr); gap:28px; } [data-aside] { position:static !important; } }
+  @media (max-width: 900px) {
+    [data-shell] { grid-template-columns:minmax(0,1fr); }
+    [data-rail] { border-right:none !important; border-bottom:1px solid #E9E5DC; display:flex !important; overflow-x:auto; gap:4px; padding:10px 12px !important; }
+    [data-rail-item] { flex:0 0 auto; }
+    [data-rail-meta] { display:none !important; }
+    [data-pad] { padding:26px 20px 60px !important; }
+    [data-head] { padding:16px 20px !important; }
+  }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#F3F1EC;padding:28px 24px 56px;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17">
+  <div style="max-width:1320px;margin:0 auto;background:#FFFFFF;border:1px solid #E7E3DA;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(20,20,15,.04),0 18px 46px -30px rgba(20,20,15,.22)">
+
+    <div data-head="" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 28px;border-bottom:1px solid #EEEAE1;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="width:40px;height:40px;border-radius:10px;background:#14140F;display:flex;align-items:center;justify-content:center;font:400 17px 'Newsreader',Georgia,serif;color:#F3F1EC">db</div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <div style="font:400 19px/1 'Newsreader',Georgia,serif;letter-spacing:-.01em">{{ brandName }} · Business account application</div>
+          <div style="font:400 12.5px/1 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578">Draft saved automatically · You can hand any section to a colleague</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <div style="display:flex;align-items:center;gap:7px;font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#5F7A6E">
+          <span style="width:6px;height:6px;border-radius:50%;background:#4C7C69;display:block"></span>Saved just now
+        </div>
+        <div data-rail-meta="" style="font:400 12.5px 'IBM Plex Mono',ui-monospace,monospace;color:#8A8578">{{ timeLeftLabel }}</div>
+        <button type="button" onClick="{{ toggleLink }}" style="padding:9px 16px;border:1px solid #DFDACF;border-radius:999px;background:#FFF;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;cursor:pointer" style-hover="border-color:#17362C;color:#17362C">Save &amp; finish later</button>
+      </div>
+    </div>
+
+    <sc-if value="{{ showLink }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:18px 28px;background:#F7F5F0;border-bottom:1px solid #EEEAE1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div style="max-width:560px">
+          <div style="font:400 16px/1.2 'Newsreader',Georgia,serif">Your resume link</div>
+          <div style="font:400 13px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#7C7768;margin-top:5px">We emailed this one-time link to your inbox. It reopens the application exactly where you left it — no password, valid for 30 days.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="padding:10px 14px;border:1px solid #E1DDD4;border-radius:8px;background:#FFF;font:400 12.5px 'IBM Plex Mono',ui-monospace,monospace;color:#5A564C">dbnk.ca/apply/r/8F2Q-41KD</div>
+          <button type="button" onClick="{{ copyLink }}" style="padding:10px 16px;border:none;border-radius:8px;background:#14342B;color:#F3F1EC;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer" style-hover="background:#0E241C">Copy</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="height:3px;background:#EEEAE1;position:relative">
+      <div style="{{ progressStyle }}"></div>
+    </div>
+
+    <div data-shell="" onChange="{{ onFieldChange }}" onInput="{{ onFieldChange }}" onClick="{{ onClick }}">
+      <div data-rail="" style="border-right:1px solid #EEEAE1;padding:22px 16px;background:#FCFBF8">
+        <sc-for list="{{ railSteps }}" as="s" hint-placeholder-count="9">
+          <button data-rail-item="" type="button" data-act="goto" data-step="{{ s.idx }}" style="{{ s.style }}" style-hover="background:#F2EFE8">
+            <span style="{{ s.badgeStyle }}">
+              <sc-if value="{{ s.isDone }}" hint-placeholder-val="{{ false }}"><span style="font:500 11px 'IBM Plex Sans',system-ui,sans-serif">✓</span></sc-if>
+              <sc-if value="{{ s.showNum }}" hint-placeholder-val="{{ true }}"><span style="font:500 11px 'IBM Plex Mono',ui-monospace,monospace">{{ s.num }}</span></sc-if>
+            </span>
+            <span style="display:flex;flex-direction:column;gap:2px;text-align:left;min-width:0">
+              <span style="font:500 13.5px/1.25 'IBM Plex Sans',system-ui,sans-serif">{{ s.label }}</span>
+              <span data-rail-meta="" style="font:400 11.5px/1 'IBM Plex Mono',ui-monospace,monospace;color:#9A9484">{{ s.meta }}</span>
+            </span>
+          </button>
+        </sc-for>
+        <div data-rail-meta="" style="margin-top:18px;padding:14px;border-radius:10px;background:#F2EFE8;font:400 12px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#75705F">{{ skipLabel }}</div>
+      </div>
+
+      <div data-pad="" style="padding:38px 44px 72px">
+
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Status" style="max-width:640px">
+            <div style="font:400 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#4C7C69">Application submitted</div>
+            <h1 style="font:300 40px/1.1 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:14px 0 0">Thank you. We have everything we need to begin review.</h1>
+            <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:16px 0 0;text-wrap:pretty">A compliance analyst has been assigned. You will hear from us within two business days — we will only come back to you if something needs clarifying.</p>
+            <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+              <div style="padding:14px 18px;border:1px solid #E9E5DC;border-radius:12px;background:#FCFBF8">
+                <div style="font:400 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#9A9484">Reference</div>
+                <div style="font:500 15px 'IBM Plex Mono',ui-monospace,monospace;margin-top:5px">DBNK-2026-4417</div>
+              </div>
+              <div style="padding:14px 18px;border:1px solid #E9E5DC;border-radius:12px;background:#FCFBF8">
+                <div style="font:400 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#9A9484">Submitted</div>
+                <div style="font:500 15px 'IBM Plex Mono',ui-monospace,monospace;margin-top:5px">29 Jul 2026</div>
+              </div>
+            </div>
+            <div style="margin-top:34px;display:flex;flex-direction:column">
+              <sc-for list="{{ statusSteps }}" as="t" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px">
+                  <div style="display:flex;flex-direction:column;align-items:center">
+                    <span style="{{ t.dotStyle }}"></span>
+                    <span style="{{ t.lineStyle }}"></span>
+                  </div>
+                  <div style="padding-bottom:22px">
+                    <div style="font:500 14.5px 'IBM Plex Sans',system-ui,sans-serif">{{ t.label }}</div>
+                    <div style="font:400 13px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578;margin-top:3px">{{ t.note }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <button type="button" data-act="reset" style="margin-top:8px;padding:11px 20px;border:1px solid #DFDACF;border-radius:999px;background:#FFF;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer" style-hover="border-color:#17362C">Back to the application</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+        <div data-cols="">
+          <div style="min-width:0">
+
+            <sc-if value="{{ isContact }}" hint-placeholder-val="{{ true }}">
+              <div data-screen-label="01 Contact Details">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 1 of 9 · about 3 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">Who is applying?</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">This application must be completed and submitted by someone authorised to represent the company. You can hand any later section to a colleague.</p>
+                <div style="margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px">
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">First name</label>
+                    <input name="firstName" value="{{ v.firstName }}" placeholder="Alex" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Last name</label>
+                    <input name="lastName" value="{{ v.lastName }}" placeholder="Argyriou" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Email address</label>
+                    <input name="email" value="{{ v.email }}" placeholder="you@company.com" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Phone number</label>
+                    <input name="phone" value="{{ v.phone }}" placeholder="+1 416 000 0000" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                </div>
+                <div style="margin-top:30px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Your role or position in the company</label>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ roleOptions }}" as="o" hint-placeholder-count="7">
+                      <button type="button" data-toggle="roles" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="margin-top:30px;display:flex;flex-direction:column;gap:12px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Messaging apps we can use to unblock your file</label>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Telegram</span>
+                      <input name="telegram" value="{{ v.telegram }}" placeholder="@username" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">WhatsApp</span>
+                      <input name="whatsapp" value="{{ v.whatsapp }}" placeholder="+1 416 000 0000" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Other messenger</span>
+                      <input name="otherMessenger" value="{{ v.otherMessenger }}" placeholder="e.g. Signal: +1 …" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                  </div>
+                  <div style="font:400 12.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Optional, but it typically saves a day of back-and-forth.</div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="02 Company Details">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 2 of 9 · about 6 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">The company on paper</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">Copy these exactly as they appear on your official corporate documents. Mismatches are the single biggest cause of delay.</p>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Legal identity</div>
+                <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Legal company name</label>
+                    <input name="legalName" value="{{ v.legalName }}" placeholder="Exact name on certificate of incorporation" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Trading / DBA name</label>
+                    <input name="tradingName" value="{{ v.tradingName }}" placeholder="Leave blank if same as legal name" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Legal entity type</label>
+                    <select name="entityType" value="{{ v.entityType }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select…</option>
+                      <option value="corporation">Corporation / Inc.</option>
+                      <option value="llc">Limited liability company</option>
+                      <option value="partnership">Partnership / LP</option>
+                      <option value="sole">Sole proprietorship</option>
+                      <option value="trust">Trust</option>
+                      <option value="foundation">Foundation</option>
+                      <option value="nonprofit">Non-profit / association</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Country of incorporation</label>
+                    <select name="country" value="{{ v.country }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select country…</option>
+                      <option value="CA">Canada</option>
+                      <option value="US">United States</option>
+                      <option value="GB">United Kingdom</option>
+                      <option value="IE">Ireland</option>
+                      <option value="CY">Cyprus</option>
+                      <option value="AE">United Arab Emirates</option>
+                      <option value="SG">Singapore</option>
+                      <option value="other">Elsewhere</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Registration number</label>
+                    <input name="regNumber" value="{{ v.regNumber }}" placeholder="As issued by the incorporating authority" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Date of incorporation</label>
+                    <input name="incDate" type="date" value="{{ v.incDate }}" style="width:100%;padding:11px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Registered share capital</label>
+                    <input name="shareCapital" value="{{ v.shareCapital }}" placeholder="e.g. CAD 100,000" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Number of employees</label>
+                    <select name="employees" value="{{ v.employees }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select…</option>
+                      <option value="1">Just me</option>
+                      <option value="2-10">2–10</option>
+                      <option value="11-50">11–50</option>
+                      <option value="51-250">51–250</option>
+                      <option value="250+">250+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="margin-top:28px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Has the company traded under any previous or alternative legal names?</label>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ rTradedPrev }}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-set="tradedPrev" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <sc-if value="{{ showPrevNames }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:16px;padding:20px;border:1px solid #E9E5DC;border-radius:12px;background:#FAF8F3;display:flex;flex-direction:column;gap:9px">
+                    <div style="font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">Shown because you answered yes</div>
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Previous legal names and the years they were used</label>
+                    <textarea name="previousNames" value="{{ v.previousNames }}" rows="3" placeholder="Northline Trading Ltd, 2019–2023" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px/1.5 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                  </div>
+                </sc-if>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Registered office address</div>
+                <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+                  <div style="display:flex;flex-direction:column;gap:7px;grid-column:1/-1">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Address line 1</label>
+                    <input name="addr1" value="{{ v.addr1 }}" placeholder="Street number and name" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px;grid-column:1/-1">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Address line 2</label>
+                    <input name="addr2" value="{{ v.addr2 }}" placeholder="Suite, unit, floor" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">City / town</label>
+                    <input name="city" value="{{ v.city }}" placeholder="Toronto" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">State / province</label>
+                    <input name="province" value="{{ v.province }}" placeholder="Ontario" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Postal code</label>
+                    <input name="postcode" value="{{ v.postcode }}" placeholder="M5V 2T6" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Country</label>
+                    <select name="addrCountry" value="{{ v.addrCountry }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select country…</option>
+                      <option value="CA">Canada</option>
+                      <option value="US">United States</option>
+                      <option value="GB">United Kingdom</option>
+                      <option value="IE">Ireland</option>
+                      <option value="CY">Cyprus</option>
+                      <option value="AE">United Arab Emirates</option>
+                      <option value="SG">Singapore</option>
+                      <option value="other">Elsewhere</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top:24px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Is the operating address the same as the registered office?</label>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ rOperatingSame }}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-set="operatingSame" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <sc-if value="{{ showOperatingAddr }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:16px;padding:20px;border:1px solid #E9E5DC;border-radius:12px;background:#FAF8F3;display:flex;flex-direction:column;gap:14px">
+                    <div style="font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">Shown because the addresses differ</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+                      <div style="display:flex;flex-direction:column;gap:7px;grid-column:1/-1">
+                        <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Operating address</label>
+                        <input name="opAddr" value="{{ v.opAddr }}" placeholder="Street, number, suite" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:7px">
+                        <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">City</label>
+                        <input name="opCity" value="{{ v.opCity }}" placeholder="Vancouver" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:7px">
+                        <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Country</label>
+                        <input name="opCountry" value="{{ v.opCountry }}" placeholder="Canada" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Tax &amp; identifiers</div>
+                <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Country of tax residency</label>
+                    <select name="taxCountry" value="{{ v.taxCountry }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select country…</option>
+                      <option value="CA">Canada</option>
+                      <option value="US">United States</option>
+                      <option value="GB">United Kingdom</option>
+                      <option value="IE">Ireland</option>
+                      <option value="CY">Cyprus</option>
+                      <option value="AE">United Arab Emirates</option>
+                      <option value="SG">Singapore</option>
+                      <option value="other">Elsewhere</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">VAT / tax ID / business number</label>
+                    <input name="taxId" value="{{ v.taxId }}" placeholder="e.g. BN 123456789 CA" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                </div>
+                <div style="margin-top:24px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Is the company tax resident in additional countries?</label>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ rTaxAdditional }}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-set="taxAdditional" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <sc-if value="{{ showTaxCountries }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:16px;padding:20px;border:1px solid #E9E5DC;border-radius:12px;background:#FAF8F3;display:flex;flex-direction:column;gap:9px">
+                    <div style="font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">Shown because you answered yes</div>
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Additional tax residencies and tax numbers</label>
+                    <textarea name="taxOther" value="{{ v.taxOther }}" rows="2" placeholder="United Kingdom — 1234567890" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px/1.5 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                  </div>
+                </sc-if>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Regulatory</div>
+                <div style="margin-top:22px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;max-width:62ch">Is the company required to hold, or does it currently hold, a financial services licence or regulatory authorisation?</label>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ rLicensed }}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-set="licensed" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <sc-if value="{{ showLicence }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:16px;padding:20px;border:1px solid #E9E5DC;border-radius:12px;background:#FAF8F3;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+                    <div style="grid-column:1/-1;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">Shown because you answered yes</div>
+                    <div style="display:flex;flex-direction:column;gap:7px">
+                      <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Regulator</label>
+                      <input name="regulator" value="{{ v.regulator }}" placeholder="e.g. FINTRAC" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:7px">
+                      <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Licence number</label>
+                      <input name="licenceNo" value="{{ v.licenceNo }}" placeholder="M20000000" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:7px">
+                      <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Status</label>
+                      <select name="licenceStatus" value="{{ v.licenceStatus }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                        <option value="">Select…</option>
+                        <option value="active">Active</option>
+                        <option value="pending">Application pending</option>
+                        <option value="exempt">Exempt</option>
+                      </select>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="03 Business Profile">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 3 of 9 · about 8 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">How the business runs</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">The longest section, and the one that decides your review speed. Plain language beats formal language here.</p>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Business activities</div>
+                <div style="margin-top:22px;display:flex;flex-direction:column;gap:8px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Describe your primary business activities, clients, and revenue model</label>
+                  <textarea name="description" value="{{ v.description }}" rows="4" placeholder="What does your company do, who are your clients, how do you generate revenue? Be specific." style="width:100%;padding:13px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px/1.6 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                  <div style="{{ descCountStyle }}">{{ descCount }}</div>
+                </div>
+                <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Primary industry</label>
+                    <select name="industry" value="{{ v.industry }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select industry…</option>
+                      <option value="software">Software &amp; IT services</option>
+                      <option value="ecom">E-commerce &amp; retail</option>
+                      <option value="logistics">Logistics, trade &amp; wholesale</option>
+                      <option value="consulting">Professional services &amp; consulting</option>
+                      <option value="construction">Construction &amp; real estate</option>
+                      <option value="health">Healthcare &amp; life sciences</option>
+                      <option value="media">Media, marketing &amp; creative</option>
+                      <option value="crypto">Digital assets &amp; crypto</option>
+                      <option value="gaming">Gaming &amp; iGaming</option>
+                      <option value="finance">Financial services &amp; lending</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="margin-top:26px;display:flex;flex-direction:column;gap:8px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Company website(s) or business profile(s)</label>
+                  <div style="font:400 12.5px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484;max-width:64ch">If your legal entity has no website, a business profile on social media or a marketplace listing is acceptable. Used for due diligence — if you add Cashier later, these become your checkout domains.</div>
+                </div>
+                <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <sc-for list="{{ websites }}" as="w" hint-placeholder-count="1">
+                    <div data-row="site" data-idx="{{ w.idx }}" style="border:1px solid #E9E5DC;border-radius:12px;background:#FCFBF8;padding:16px 18px;display:flex;flex-direction:column;gap:14px">
+                      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                        <input name="url" value="{{ w.url }}" placeholder="https://yourcompany.com or social media link" style="flex:1 1 240px;min-width:0;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                        <button type="button" data-act="removeSite" data-idx="{{ w.idx }}" style="{{ w.removeStyle }}" style-hover="color:#8E4B3C">Remove</button>
+                      </div>
+                      <div style="display:flex;gap:26px;flex-wrap:wrap">
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                          <span style="font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578">Login required to view?</span>
+                          <div style="display:flex;gap:6px">
+                            <sc-for list="{{ w.accessOptions }}" as="o" hint-placeholder-count="2">
+                              <button type="button" data-act="setSite" data-idx="{{ w.idx }}" data-field="access" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                                <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                              </button>
+                            </sc-for>
+                          </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                          <span style="font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578">Domain owned by the applicant company?</span>
+                          <div style="display:flex;gap:6px">
+                            <sc-for list="{{ w.ownedOptions }}" as="o" hint-placeholder-count="2">
+                              <button type="button" data-act="setSite" data-idx="{{ w.idx }}" data-field="owned" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                                <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                              </button>
+                            </sc-for>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-for>
+                  <button type="button" data-act="addSite" style="align-self:flex-start;padding:10px 18px;border:1px dashed #D6D0C4;border-radius:999px;background:#FFF;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer" style-hover="border-color:#17362C;color:#17362C">Add website or profile</button>
+                </div>
+
+                <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Main business countries</label>
+                  <div style="font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Select every country with active clients, suppliers, employees or operations.</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+                    <sc-for list="{{ countryOptions }}" as="o" hint-placeholder-count="10">
+                      <button type="button" data-toggle="markets" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Counterparties</div>
+                <div style="margin-top:22px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;max-width:62ch">Do you have known business partners — customers or suppliers — you expect to send money to or receive money from?</label>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ rPartners }}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-set="hasPartners" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <sc-if value="{{ showPartners }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:16px;padding:20px;border:1px solid #E9E5DC;border-radius:12px;background:#FAF8F3;display:flex;flex-direction:column;gap:9px">
+                    <div style="font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">Shown because you answered yes</div>
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Your main counterparties — name, country, and what you trade</label>
+                    <textarea name="partnerList" value="{{ v.partnerList }}" rows="3" placeholder="Meridian Clinics Inc, Canada — subscription customer" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px/1.5 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                  </div>
+                </sc-if>
+                <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Customer type breakdown</label>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <input name="custIndividuals" value="{{ v.custIndividuals }}" size="4" placeholder="0" style="width:100%;min-width:0;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                      <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Individuals (%)</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <input name="custSme" value="{{ v.custSme }}" size="4" placeholder="0" style="width:100%;min-width:0;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                      <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">SME (%)</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <input name="custLarge" value="{{ v.custLarge }}" size="4" placeholder="0" style="width:100%;min-width:0;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                      <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Large corporations (%)</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <input name="custOther" value="{{ v.custOther }}" size="4" placeholder="0" style="width:100%;min-width:0;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                      <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Other (%)</span>
+                    </div>
+                  </div>
+                  <div style="{{ custTotalStyle }}">{{ custTotalLabel }}</div>
+                </div>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Financials &amp; account purpose</div>
+                <div style="margin-top:22px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Purpose of opening an account with {{ brandName }}</label>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ purposeOptions }}" as="o" hint-placeholder-count="6">
+                      <button type="button" data-toggle="purposes" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="margin-top:24px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Source of the legal entity's funds</label>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ fundOptions }}" as="o" hint-placeholder-count="6">
+                      <button type="button" data-toggle="funds" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Percentage of annual turnover in cash</label>
+                    <select name="cashPct" value="{{ v.cashPct }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select…</option>
+                      <option value="0">None</option>
+                      <option value="u10">Under 10%</option>
+                      <option value="10-25">10–25%</option>
+                      <option value="25-50">25–50%</option>
+                      <option value="o50">Over 50%</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Previous year's turnover (CAD)</label>
+                    <input name="prevTurnover" value="{{ v.prevTurnover }}" placeholder="e.g. 1500000" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Estimated monthly turnover — all accounts (CAD)</label>
+                    <select name="monthlyAll" value="{{ v.monthlyAll }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select…</option>
+                      <option value="a">Under 50,000</option>
+                      <option value="b">50,000 – 250,000</option>
+                      <option value="c">250,000 – 1M</option>
+                      <option value="d">1M – 5M</option>
+                      <option value="e">Over 5M</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Monthly transactions — all accounts</label>
+                    <select name="txAll" value="{{ v.txAll }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select…</option>
+                      <option value="a">1–10</option>
+                      <option value="b">11–50</option>
+                      <option value="c">51–200</option>
+                      <option value="d">201–1,000</option>
+                      <option value="e">Over 1,000</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Estimated monthly turnover via {{ brandName }} (CAD)</label>
+                    <select name="monthlyDbnk" value="{{ v.monthlyDbnk }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select…</option>
+                      <option value="a">Under 50,000</option>
+                      <option value="b">50,000 – 250,000</option>
+                      <option value="c">250,000 – 1M</option>
+                      <option value="d">1M – 5M</option>
+                      <option value="e">Over 5M</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Monthly transactions via {{ brandName }}</label>
+                    <select name="txDbnk" value="{{ v.txDbnk }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                      <option value="">Select…</option>
+                      <option value="a">1–10</option>
+                      <option value="b">11–50</option>
+                      <option value="c">51–200</option>
+                      <option value="d">201–1,000</option>
+                      <option value="e">Over 1,000</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Minimum expected transaction (CAD)</label>
+                    <input name="minTx" value="{{ v.minTx }}" placeholder="e.g. 100" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Maximum expected transaction (CAD)</label>
+                    <input name="maxTx" value="{{ v.maxTx }}" placeholder="e.g. 50000" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                  </div>
+                </div>
+                <div style="margin-top:24px;display:flex;flex-direction:column;gap:11px">
+                  <label style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;max-width:62ch">Does your company hold accounts at other banks or payment / e-money institutions?</label>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ rOtherAccounts }}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-set="otherAccounts" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <sc-if value="{{ showOtherAccounts }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:16px;padding:20px;border:1px solid #E9E5DC;border-radius:12px;background:#FAF8F3;display:flex;flex-direction:column;gap:9px">
+                    <div style="font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">Shown because you answered yes</div>
+                    <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Which institutions, and in which countries?</label>
+                    <textarea name="otherAccountsList" value="{{ v.otherAccountsList }}" rows="2" placeholder="RBC — Canada; Wise — United Kingdom" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px/1.5 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isParties }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="04 Directors and Owners">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 4 of 9 · about 7 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">Everyone in the group</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">Add every person and every company in the chain, and say what each one owns. We draw the structure map for you on the next step.</p>
+
+                <div style="margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+                  <button type="button" data-act="addPerson" style="padding:20px;border:1px solid #E9E5DC;border-radius:13px;background:#FFF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px" style-hover="border-color:#17362C">
+                    <span style="font:500 15px 'IBM Plex Sans',system-ui,sans-serif">Add a person</span>
+                    <span style="font:400 13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#7C7768">Director, signatory, shareholder, settlor or beneficiary.</span>
+                  </button>
+                  <button type="button" data-act="addEntity" style="padding:20px;border:1px solid #E9E5DC;border-radius:13px;background:#FFF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px" style-hover="border-color:#17362C">
+                    <span style="font:500 15px 'IBM Plex Sans',system-ui,sans-serif">Add an entity</span>
+                    <span style="font:400 13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#7C7768">A holding company, trust or foundation in the chain.</span>
+                  </button>
+                </div>
+
+                <sc-if value="{{ noParties }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:16px;padding:28px;border:1px dashed #DFDACF;border-radius:13px;background:#FCFBF8;text-align:center">
+                    <div style="font:400 15px 'Newsreader',Georgia,serif;color:#5A564C">No people or entities added yet</div>
+                    <div style="font:400 13px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484;margin-top:6px">Start with the directors, then add whoever holds the shares.</div>
+                  </div>
+                </sc-if>
+
+                <div style="margin-top:16px;display:flex;flex-direction:column;gap:14px">
+                  <sc-for list="{{ partyCards }}" as="p" hint-placeholder-count="0">
+                    <div data-row="party" data-id="{{ p.id }}" style="border:1px solid #E9E5DC;border-radius:14px;background:#FCFBF8;padding:22px">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+                        <div style="display:flex;align-items:center;gap:10px">
+                          <span style="{{ p.kindStyle }}">{{ p.kindLabel }}</span>
+                          <span style="font:400 17px 'Newsreader',Georgia,serif">{{ p.title }}</span>
+                        </div>
+                        <button type="button" data-act="removeParty" data-id="{{ p.id }}" style="border:none;background:none;font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484;cursor:pointer;padding:4px" style-hover="color:#8E4B3C">Remove</button>
+                      </div>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px">
+                        <div style="display:flex;flex-direction:column;gap:7px">
+                          <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">{{ p.nameLabel }}</label>
+                          <input name="name" value="{{ p.name }}" placeholder="{{ p.namePlaceholder }}" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                        </div>
+                        <sc-if value="{{ p.isPerson }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:7px">
+                            <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Date of birth</label>
+                            <input name="dob" type="date" value="{{ p.dob }}" style="width:100%;padding:10px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ p.isPerson }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:7px">
+                            <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Nationality</label>
+                            <input name="nationality" value="{{ p.nationality }}" placeholder="Canadian" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ p.isPerson }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:7px">
+                            <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Country of residence</label>
+                            <input name="residence" value="{{ p.residence }}" placeholder="Canada" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ p.isEntity }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:7px">
+                            <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Entity type</label>
+                            <select name="entityKind" value="{{ p.entityKind }}" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                              <option value="">Select…</option>
+                              <option value="holding">Holding company</option>
+                              <option value="operating">Operating company</option>
+                              <option value="trust">Trust</option>
+                              <option value="foundation">Foundation</option>
+                              <option value="fund">Fund or investor vehicle</option>
+                            </select>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ p.isEntity }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:7px">
+                            <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Country of incorporation</label>
+                            <input name="country" value="{{ p.country }}" placeholder="Canada" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ p.isEntity }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:7px">
+                            <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Registration number</label>
+                            <input name="regNumber" value="{{ p.regNumber }}" placeholder="As issued by the registry" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                          </div>
+                        </sc-if>
+                      </div>
+
+                      <div style="margin-top:18px;padding-top:18px;border-top:1px solid #EEEAE1;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px">
+                        <div style="display:flex;flex-direction:column;gap:7px">
+                          <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Holds a stake in</label>
+                          <select name="parent" value="{{ p.parent }}" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none;appearance:none" style-focus="border-color:#17362C">
+                            <sc-for list="{{ p.parentOptions }}" as="po" hint-placeholder-count="2">
+                              <option value="{{ po.id }}">{{ po.label }}</option>
+                            </sc-for>
+                          </select>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:7px">
+                          <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Shareholding (%)</label>
+                          <input name="pct" value="{{ p.pct }}" size="4" placeholder="0" style="width:100%;min-width:0;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:7px">
+                          <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Voting rights (%)</label>
+                          <input name="votes" value="{{ p.votes }}" size="4" placeholder="0" style="width:100%;min-width:0;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                        </div>
+                      </div>
+
+                      <sc-if value="{{ p.isPerson }}" hint-placeholder-val="{{ false }}">
+                        <div style="margin-top:18px;padding-top:18px;border-top:1px solid #EEEAE1;display:flex;flex-direction:column;gap:11px">
+                          <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Capacity — select all that apply</label>
+                          <div style="display:flex;flex-wrap:wrap;gap:8px">
+                            <sc-for list="{{ p.capacityOptions }}" as="o" hint-placeholder-count="5">
+                              <button type="button" data-act="toggleCapacity" data-id="{{ p.id }}" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">{{ o.label }}</button>
+                            </sc-for>
+                          </div>
+                          <div style="margin-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                            <span style="font:400 13.5px 'IBM Plex Sans',system-ui,sans-serif;color:#5A564C">Is this person a politically exposed person, or connected to one?</span>
+                            <div style="display:flex;gap:8px">
+                              <sc-for list="{{ p.pepOptions }}" as="o" hint-placeholder-count="2">
+                                <button type="button" data-act="setParty" data-id="{{ p.id }}" data-field="pep" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                                  <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                                </button>
+                              </sc-for>
+                            </div>
+                          </div>
+                          <sc-if value="{{ p.showPepDetail }}" hint-placeholder-val="{{ false }}">
+                            <textarea name="pepDetail" value="{{ p.pepDetail }}" rows="2" placeholder="Role, country, and nature of the connection" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                          </sc-if>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <sc-if value="{{ hasPartyIssues }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:20px;padding:20px;border:1px solid #E4DCCB;border-radius:12px;background:#FDFBF5">
+                    <div style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A6E38">Before you continue</div>
+                    <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+                      <sc-for list="{{ partyIssues }}" as="i" hint-placeholder-count="2">
+                        <div style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start">
+                          <span style="width:13px;height:13px;border-radius:50%;margin-top:3px;display:block;border:1px solid #C9A24A;background:#FBF3E1"></span>
+                          <span style="font:400 13.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#5A564C">{{ i.text }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isStructure }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="05 Structure Review">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 5 of 9 · about 3 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">Check the structure we drew</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">This map comes from the people and entities you added. Adjust a holding here, or go back to add a missing layer.</p>
+
+                <div style="margin-top:30px;padding:26px 22px;border:1px solid #E9E5DC;border-radius:16px;background:#FBFAF6">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+                    <div style="display:flex;align-items:center;gap:12px">
+                      <span style="width:34px;height:34px;border-radius:9px;background:#14342B;color:#F3F1EC;display:flex;align-items:center;justify-content:center;font:400 15px 'Newsreader',Georgia,serif">db</span>
+                      <div>
+                        <div style="font:500 15px 'IBM Plex Sans',system-ui,sans-serif">{{ companyLabel }}</div>
+                        <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;color:#9A9484">Applicant company</div>
+                      </div>
+                    </div>
+                    <div style="{{ totalStyle }}">{{ totalLabel }}</div>
+                  </div>
+
+                  <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px;padding-left:17px;border-left:1px solid #DCD6C9">
+                    <sc-for list="{{ treeTop }}" as="n" hint-placeholder-count="2">
+                      <div>
+                        <div data-row="party" data-id="{{ n.id }}" style="border:1px solid #E5E0D5;border-radius:12px;background:#FFF;padding:14px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+                          <span style="{{ n.kindStyle }}">{{ n.kindLabel }}</span>
+                          <span style="flex:1 1 180px;min-width:0;font:500 14.5px 'IBM Plex Sans',system-ui,sans-serif">{{ n.name }}</span>
+                          <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">holds</span>
+                          <input name="pct" value="{{ n.pct }}" size="4" placeholder="0" style="flex:0 1 84px;min-width:0;padding:9px 11px;border:1px solid #E1DDD4;border-radius:8px;background:#FFF;font:400 14px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                          <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">%</span>
+                        </div>
+                        <sc-if value="{{ n.hasChildren }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin:10px 0 0 26px;padding-left:17px;border-left:1px solid #DCD6C9;display:flex;flex-direction:column;gap:10px">
+                            <sc-for list="{{ n.children }}" as="c" hint-placeholder-count="1">
+                              <div>
+                                <div data-row="party" data-id="{{ c.id }}" style="border:1px solid #E9E5DC;border-radius:10px;background:#FCFBF8;padding:11px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+                                  <span style="{{ c.kindStyle }}">{{ c.kindLabel }}</span>
+                                  <span style="flex:1 1 160px;min-width:0;font:400 14px 'IBM Plex Sans',system-ui,sans-serif">{{ c.name }}</span>
+                                  <input name="pct" value="{{ c.pct }}" size="4" placeholder="0" style="flex:0 1 78px;min-width:0;padding:8px 10px;border:1px solid #E1DDD4;border-radius:8px;background:#FFF;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                                  <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">% of {{ n.shortName }}</span>
+                                </div>
+                                <sc-if value="{{ c.hasChildren }}" hint-placeholder-val="{{ false }}">
+                                  <div style="margin:8px 0 0 24px;padding-left:16px;border-left:1px solid #DCD6C9;display:flex;flex-direction:column;gap:8px">
+                                    <sc-for list="{{ c.children }}" as="g" hint-placeholder-count="1">
+                                      <div data-row="party" data-id="{{ g.id }}" style="border:1px solid #EEEAE1;border-radius:10px;background:#FFF;padding:10px 13px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+                                        <span style="{{ g.kindStyle }}">{{ g.kindLabel }}</span>
+                                        <span style="flex:1 1 150px;min-width:0;font:400 13.5px 'IBM Plex Sans',system-ui,sans-serif">{{ g.name }}</span>
+                                        <input name="pct" value="{{ g.pct }}" size="4" placeholder="0" style="flex:0 1 74px;min-width:0;padding:8px 10px;border:1px solid #E1DDD4;border-radius:8px;background:#FFF;font:400 13px 'IBM Plex Mono',ui-monospace,monospace;outline:none" style-focus="border-color:#17362C" />
+                                        <span style="font:400 11.5px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">% of {{ c.shortName }}</span>
+                                      </div>
+                                    </sc-for>
+                                  </div>
+                                </sc-if>
+                              </div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ n.needsOwners }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin:10px 0 0 43px;font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#8A6E38">{{ n.shortName }} has no owners yet — add them on the previous step.</div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ noParties }}" hint-placeholder-val="{{ true }}">
+                      <div style="font:400 13.5px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484;padding:8px 0">Nothing to show yet — add directors and owners on the previous step.</div>
+                    </sc-if>
+                  </div>
+                </div>
+
+                <div style="margin-top:30px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Beneficial owners — calculated for you</div>
+                <div style="margin-top:8px;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578">Effective % is the sum of all ownership paths from the person to the applicant company.</div>
+                <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+                  <sc-for list="{{ uboRows }}" as="u" hint-placeholder-count="1">
+                    <div style="{{ u.rowStyle }}">
+                      <span style="font:500 14.5px 'IBM Plex Sans',system-ui,sans-serif;min-width:0">{{ u.name }}</span>
+                      <span style="font:400 13px 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578">{{ u.path }}</span>
+                      <span style="font:500 14px 'IBM Plex Mono',ui-monospace,monospace">{{ u.pct }}</span>
+                      <span style="{{ u.tagStyle }}">{{ u.tag }}</span>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ noUbos }}" hint-placeholder-val="{{ true }}">
+                    <div style="padding:20px;border:1px dashed #DFDACF;border-radius:12px;background:#FCFBF8;font:400 13.5px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484;text-align:center">No natural-person owners yet.</div>
+                  </sc-if>
+                </div>
+
+                <button type="button" data-set="structConfirm" data-val="yes" style="{{ structConfirmStyle }}" style-hover="border-color:#17362C">
+                  <span style="{{ structConfirmDotStyle }}"></span>
+                  <span style="font:400 13.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;text-align:left">I confirm this diagram reflects the current ownership and control structure, to the best of my knowledge.</span>
+                </button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isAml }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="06 AML and Internal Controls">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 6 of 9 · about 6 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">Compliance and controls</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">Answers tailored to your regulatory status. A "no" is not a problem — it simply means fewer questions.</p>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">AML applicability</div>
+                <div style="margin-top:22px;display:flex;flex-direction:column;gap:10px">
+                  <label style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;max-width:62ch">Is the company's business subject to anti-money-laundering (AML) regulations?</label>
+                  <div style="font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484;max-width:58ch">Typically yes for payment firms, brokers, exchanges, lenders, real-estate agents and accountants.</div>
+                  <div style="display:flex;gap:8px;margin-top:4px">
+                    <sc-for list="{{ rAmlReg }}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-set="amlRegulated" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <sc-if value="{{ showAmlBlock }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:22px;padding:24px;border:1px solid #E9E5DC;border-radius:14px;background:#FAF8F3;display:flex;flex-direction:column;gap:22px">
+                    <div style="font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">AML programme — shown because you are regulated</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;max-width:360px">
+                      <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Compliance officer / MLRO</label>
+                      <input name="mlro" value="{{ v.mlro }}" placeholder="Full name" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                    <sc-for list="{{ amlProgQuestions }}" as="q" hint-placeholder-count="4">
+                      <div style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid #EBE7DD">
+                        <div style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;max-width:64ch">{{ q.text }}</div>
+                        <div style="display:flex;gap:8px">
+                          <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="2">
+                            <button type="button" data-set="{{ q.name }}" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                              <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                            </button>
+                          </sc-for>
+                        </div>
+                        <sc-if value="{{ q.showDetail }}" hint-placeholder-val="{{ false }}">
+                          <textarea name="{{ q.detailName }}" value="{{ q.detailValue }}" rows="3" placeholder="{{ q.detailPlaceholder }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px/1.55 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <div style="margin-top:34px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Internal controls &amp; governance</div>
+                <div style="margin-top:8px;display:flex;flex-direction:column">
+                  <sc-for list="{{ govQuestions }}" as="q" hint-placeholder-count="7">
+                    <div style="display:flex;flex-direction:column;gap:10px;padding:22px 0;border-bottom:1px solid #F2EFE8">
+                      <div style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;max-width:66ch">{{ q.text }}</div>
+                      <div style="display:flex;gap:8px">
+                        <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="2">
+                          <button type="button" data-set="{{ q.name }}" data-val="{{ o.id }}" style="{{ o.style }}" style-hover="border-color:#17362C">
+                            <span style="{{ o.dotStyle }}"></span>{{ o.label }}
+                          </button>
+                        </sc-for>
+                      </div>
+                      <sc-if value="{{ q.showDetail }}" hint-placeholder-val="{{ false }}">
+                        <div style="padding:16px 18px;border:1px solid #E9E5DC;border-radius:11px;background:#FAF8F3;display:flex;flex-direction:column;gap:8px">
+                          <div style="font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9A9484">{{ q.detailLabel }}</div>
+                          <textarea name="{{ q.detailName }}" value="{{ q.detailValue }}" rows="3" placeholder="{{ q.detailPlaceholder }}" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px/1.55 'IBM Plex Sans',system-ui,sans-serif;outline:none;resize:vertical" style-focus="border-color:#17362C"></textarea>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;max-width:66ch">Does your company offer any services involving the activities below, or serve customers involved in them?</div>
+                  <div style="font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Select all that apply.</div>
+                  <button type="button" data-act="noneApply" style="{{ noneApplyStyle }}" style-hover="border-color:#17362C">
+                    <span style="{{ noneApplyDotStyle }}"></span>None of these apply to my business
+                  </button>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:4px">
+                    <sc-for list="{{ activityOptions }}" as="a" hint-placeholder-count="18">
+                      <button type="button" data-toggle="activities" data-val="{{ a.id }}" style="{{ a.style }}" style-hover="border-color:#17362C">
+                        <span style="{{ a.dotStyle }}"></span>
+                        <span style="font:400 13px/1.45 'IBM Plex Sans',system-ui,sans-serif;text-align:left">{{ a.label }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="07 Products and Services">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 7 of 9 · about 2 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">What you get, and what to add</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">Multicurrency accounts are included with every application. Add Cashier if you collect payments from customers.</p>
+
+                <div style="margin-top:32px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Default product</div>
+                <div style="margin-top:16px;padding:22px;border:1px solid #E9E5DC;border-radius:13px;background:#FCFBF8;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+                  <div style="min-width:0">
+                    <div style="font:500 15.5px 'IBM Plex Sans',system-ui,sans-serif">Multicurrency accounts</div>
+                    <div style="font:400 13px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#7C7768;margin-top:5px;max-width:56ch">Receive and send CAD, USD, EUR and 20+ currencies via EFT, SWIFT, SEPA and Faster Payments.</div>
+                  </div>
+                  <span style="padding:5px 12px;border-radius:999px;background:#F2F5F2;font:400 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#3F6656">Included</span>
+                </div>
+
+                <div style="margin-top:30px;font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8A8578;padding-bottom:10px;border-bottom:1px solid #EEEAE1">Payment collection</div>
+                <div style="{{ cashierCardStyle }}">
+                  <div style="min-width:0">
+                    <div style="font:500 15.5px 'IBM Plex Sans',system-ui,sans-serif">Cashier — accept payments</div>
+                    <div style="font:400 13px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#7C7768;margin-top:5px;max-width:56ch">Collect from customers online or in person: cards, wallets and local methods.</div>
+                    <sc-if value="{{ cashierOn }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px;max-width:340px">
+                        <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Checkout domains</label>
+                        <input name="checkoutDomains" value="{{ v.checkoutDomains }}" placeholder="shop.yourcompany.com" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 14.5px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                        <span style="font:400 12px 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">Pre-filled from the websites you listed on Business Profile.</span>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <button type="button" data-act="toggleCashier" style="{{ cashierBtnStyle }}" style-hover="border-color:#17362C">{{ cashierBtnLabel }}</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isDocs }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="08 Document Upload">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 8 of 9 · about 6 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">{{ docsHeading }}</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:60ch;text-wrap:pretty">This list is built from your answers, so there is nothing here you don't need. Documents not in English require a certified translation, and we may ask for more once an analyst reads your file.</p>
+                <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+                  <sc-for list="{{ docs }}" as="d" hint-placeholder-count="8">
+                    <div style="{{ d.cardStyle }}">
+                      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+                        <div style="min-width:0">
+                          <div style="font:500 15px 'IBM Plex Sans',system-ui,sans-serif">{{ d.label }}</div>
+                          <div style="font:400 13px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#7C7768;margin-top:4px;max-width:58ch">{{ d.why }}</div>
+                          <sc-if value="{{ d.hasBecause }}" hint-placeholder-val="{{ false }}">
+                            <div style="margin-top:7px;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#9A9484">{{ d.because }}</div>
+                          </sc-if>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px">
+                          <span style="{{ d.badgeStyle }}">{{ d.badge }}</span>
+                        </div>
+                      </div>
+                      <div style="margin-top:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                        <button type="button" data-act="toggleMissing" data-id="{{ d.id }}" style="{{ d.missStyle }}" style-hover="color:#17362C">
+                          <span style="{{ d.missDotStyle }}"></span>I don't have this document
+                        </button>
+                        <button type="button" data-act="openInvite" style="padding:7px 13px;border:1px solid transparent;border-radius:999px;background:none;font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578;cursor:pointer" style-hover="border-color:#DFDACF;color:#17362C">Ask a colleague for it</button>
+                      </div>
+                      <sc-if value="{{ d.showDrop }}" hint-placeholder-val="{{ true }}">
+                        <label style="{{ d.dropStyle }}" style-hover="border-color:#17362C;background:#FBFAF6">
+                          <span style="font:400 20px 'IBM Plex Sans',system-ui,sans-serif;color:#C4BEB0">⇪</span>
+                          <span style="font:400 13.5px 'IBM Plex Sans',system-ui,sans-serif;color:#5A564C">{{ d.dropLabel }}</span>
+                          <span style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;color:#A9A395">PDF, JPG, PNG — max 15 MB</span>
+                          <input type="file" name="doc:{{ d.id }}" style="display:none" />
+                        </label>
+                      </sc-if>
+                      <sc-if value="{{ d.missing }}" hint-placeholder-val="{{ false }}">
+                        <div style="margin-top:14px;padding:14px 16px;border-radius:10px;background:#FDFBF5;font:400 13px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#8A6E38">Flagged as unavailable. An analyst will suggest an alternative document instead of blocking your application.</div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isDeclaration }}" hint-placeholder-val="{{ false }}">
+              <div data-screen-label="09 Declaration">
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9A9484">Step 9 of 9 · about 2 minutes</div>
+                <h1 style="font:300 36px/1.12 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:12px 0 0">Review and sign</h1>
+                <p style="font:400 15px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin:12px 0 0;max-width:56ch;text-wrap:pretty">Every section is listed with what is still open. Nothing is hidden from you at the last minute.</p>
+
+                <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px">
+                  <sc-for list="{{ summary }}" as="s" hint-placeholder-count="8">
+                    <button type="button" data-act="goto" data-step="{{ s.idx }}" style="{{ s.style }}" style-hover="border-color:#17362C">
+                      <span style="display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0">
+                        <span style="font:500 14.5px 'IBM Plex Sans',system-ui,sans-serif">{{ s.label }}</span>
+                        <span style="font:400 12.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578">{{ s.detail }}</span>
+                      </span>
+                      <span style="{{ s.tagStyle }}">{{ s.tag }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+
+                <div style="margin-top:32px;padding:26px;border:1px solid #E9E5DC;border-radius:14px;background:#FBFAF6">
+                  <div style="font:400 17px 'Newsreader',Georgia,serif">Declaration</div>
+                  <div style="font:400 13.5px/1.7 'IBM Plex Sans',system-ui,sans-serif;color:#6E6A60;margin-top:10px;max-width:64ch">I confirm the information given is true and complete, that I am authorised to submit it on behalf of the company, that I consent to identity and sanctions screening of the people named, and that I will tell {{ brandName }} within 30 days if any of it changes.</div>
+                  <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+                    <div style="display:flex;flex-direction:column;gap:7px">
+                      <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Type your full name to sign</label>
+                      <input name="signName" value="{{ v.signName }}" placeholder="Alex Argyriou" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 17px 'Newsreader',Georgia,serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:7px">
+                      <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Position held</label>
+                      <input name="signRole" value="{{ v.signRole }}" placeholder="Director" style="width:100%;padding:12px 14px;border:1px solid #E1DDD4;border-radius:9px;background:#FFF;font:400 15px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:7px">
+                      <label style="font:500 10.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A8578">Date</label>
+                      <div style="padding:12px 14px;border:1px solid #EEEAE1;border-radius:9px;background:#F7F5F0;font:400 15px 'IBM Plex Mono',ui-monospace,monospace;color:#8A8578">29 Jul 2026</div>
+                    </div>
+                  </div>
+                  <button type="button" data-set="signAgree" data-val="yes" style="{{ agreeStyle }}" style-hover="border-color:#17362C">
+                    <span style="{{ agreeDotStyle }}"></span>
+                    <span style="font:400 13.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;text-align:left">I confirm the declaration above</span>
+                  </button>
+                </div>
+              </div>
+            </sc-if>
+
+            <div style="margin-top:44px;padding-top:26px;border-top:1px solid #EEEAE1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+              <button type="button" onClick="{{ back }}" style="{{ backStyle }}" style-hover="border-color:#17362C">Back</button>
+              <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                <sc-if value="{{ showGapNote }}" hint-placeholder-val="{{ false }}">
+                  <span style="font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#8A8578">{{ gapNote }}</span>
+                </sc-if>
+                <button type="button" onClick="{{ next }}" style="display:flex;align-items:center;gap:9px;padding:13px 26px;border:none;border-radius:999px;background:#14342B;color:#F3F1EC;font:500 14px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer" style-hover="background:#0E241C">{{ nextLabel }}<span style="font:400 13px 'IBM Plex Mono',ui-monospace,monospace">→</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div data-aside="" style="position:sticky;top:28px;display:flex;flex-direction:column;gap:14px">
+            <div style="border:1px solid #E9E5DC;border-radius:14px;background:#FBFAF6;padding:20px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+                <div style="font:400 16px 'Newsreader',Georgia,serif">Still open here</div>
+                <div style="font:400 11.5px 'IBM Plex Mono',ui-monospace,monospace;color:#9A9484">{{ checklistCount }}</div>
+              </div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px;max-height:340px;overflow:auto">
+                <sc-for list="{{ checklist }}" as="c" hint-placeholder-count="4">
+                  <div style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start">
+                    <span style="{{ c.dotStyle }}"></span>
+                    <span style="{{ c.textStyle }}">{{ c.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ stepClear }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:14px;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#4C7C69">This section is complete. You can continue.</div>
+              </sc-if>
+            </div>
+
+            <div style="border:1px solid #E9E5DC;border-radius:14px;background:#FFF;padding:20px">
+              <div style="font:400 16px 'Newsreader',Georgia,serif">Not your section?</div>
+              <div style="font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#7C7768;margin-top:7px">Hand this step to whoever holds the answers. They get a link to this step only, and you keep the rest.</div>
+              <sc-if value="{{ inviteSent }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:#F2F5F2;font:400 12.5px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:#3F6656">{{ inviteNote }}</div>
+              </sc-if>
+              <sc-if value="{{ inviteOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px">
+                  <input name="inviteEmail" value="{{ v.inviteEmail }}" placeholder="colleague@company.com" style="width:100%;padding:11px 13px;border:1px solid #E1DDD4;border-radius:9px;font:400 14px 'IBM Plex Sans',system-ui,sans-serif;outline:none" style-focus="border-color:#17362C" />
+                  <button type="button" data-act="sendInvite" style="padding:11px 16px;border:none;border-radius:999px;background:#14342B;color:#F3F1EC;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer" style-hover="background:#0E241C">Send link to this step</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ inviteClosed }}" hint-placeholder-val="{{ true }}">
+                <button type="button" data-act="openInvite" style="margin-top:14px;padding:11px 16px;border:1px solid #DFDACF;border-radius:999px;background:#FFF;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer" style-hover="border-color:#17362C;color:#17362C">Invite a colleague</button>
+              </sc-if>
+            </div>
+
+            <div style="padding:18px 20px;font:400 12.5px/1.65 'IBM Plex Sans',system-ui,sans-serif;color:#9A9484">
+              Stuck on a question? Reply to any of our emails, or write to <a href="mailto:onboarding@dbnk.ca">onboarding@dbnk.ca</a>. A human answers.
+            </div>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;brandName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;dbnk&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showTimeEstimates&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const STEPS = [
+  { id: 'contact', label: 'Contact Details', mins: 3 },
+  { id: 'company', label: 'Company Details', mins: 6 },
+  { id: 'profile', label: 'Business Profile', mins: 8 },
+  { id: 'parties', label: 'Directors & Owners', mins: 7 },
+  { id: 'structure', label: 'Structure Review', mins: 3 },
+  { id: 'aml', label: 'AML & Internal Controls', mins: 6 },
+  { id: 'products', label: 'Products & Services', mins: 2 },
+  { id: 'docs', label: 'Document Upload', mins: 6 },
+  { id: 'declaration', label: 'Declaration', mins: 2 }
+];
+
+const ROLES = [['ceo','CEO'],['director','Director'],['cfo','CFO'],['owner','Owner / shareholder'],['ops','Operations'],['legal','Legal / compliance'],['advisor','External advisor']];
+const COUNTRIES = [['ca','Canada'],['us','United States'],['mx','Mexico'],['uk','United Kingdom'],['eu','European Union'],['ch','Switzerland'],['ae','United Arab Emirates'],['latam','Latin America'],['apac','Asia-Pacific'],['africa','Africa']];
+const PURPOSES = [['collect','Collecting customer payments'],['suppliers','Paying suppliers'],['payroll','Payroll and contractors'],['fx','FX conversion'],['treasury','Holding funds / treasury'],['intra','Intra-group transfers']];
+const FUNDS = [['revenue','Trading revenue'],['investment','Investor funding'],['loans','Loans or credit'],['intra','Intra-group transfers'],['assets','Sale of assets'],['dividends','Dividends']];
+const CAPACITIES = [['director','Director'],['signatory','Authorised signatory'],['shareholder','Shareholder'],['settlor','Settlor'],['beneficiary','Beneficiary']];
+
+const AML_PROG = [
+  ['amlProc', 'Has the company implemented AML procedures and written job instructions?'],
+  ['amlSup', 'Has the company implemented a supervision and control system covering internal staff and external agents?'],
+  ['amlFined', 'Has the company been fined or sanctioned in the last 5 years for AML/CFT non-compliance, or is it currently under investigation?', 'amlFinedDetail', 'Regulator, date, outcome, and remedial programme agreed'],
+  ['amlOwners', 'Have any owners, directors, shareholders, agents or partners been penalised or sanctioned for AML/CFT issues in the last 5 years, or are they under investigation?', 'amlOwnersDetail', 'Who, when, and what was agreed afterwards']
+];
+
+const GOV = [
+  ['pep', 'Is the company owned, controlled or managed by any individual who is a politically exposed person (PEP), or otherwise connected to a government?', 'pepDetail', 'Shown because you answered yes', "Individual's name, role, and nature of the connection"],
+  ['negPress', 'Has the company, or any of its controlling parties, owners, directors, shareholders, agents or partners, been the subject of negative publicity in local, national or international media within the past 3 years?', 'negPressDetail', 'Shown because you answered yes', 'What was reported, where, and when'],
+  ['legalProc', 'Is the company currently involved in any ongoing legal proceedings that could impact its financial position or reputation?', 'legalProcDetail', 'Shown because you answered yes', 'Nature of the proceedings and expected outcome'],
+  ['cashServices', 'Does the company provide cash transaction services — accepting, disbursing or processing cash on behalf of customers?', 'cashServicesDetail', 'Shown because you answered yes', 'How cash is handled, volumes, and controls'],
+  ['prohibitCountries', 'Does the company prohibit the usage of its services or products in any countries or regions?', 'prohibitCountriesDetail', 'Shown because you answered yes', 'Which countries or regions, and how it is enforced'],
+  ['changes', 'Does the company anticipate any changes to its ownership structure or business strategy in the next 12 months that could affect its relationship with dbnk?', 'changesDetail', 'Shown because you answered yes', 'What is expected to change, and when'],
+  ['agents', 'Does the company use agents, intermediaries, introducers or white-label partners to distribute its services?', 'agentsDetail', 'Shown because you answered yes', 'Who they are, where they operate, and how they are supervised']
+];
+
+const ACTIVITIES = [
+  ['trafficking','Human trafficking or animal trafficking'],
+  ['weapons','Weapons, firearms, explosives or military goods'],
+  ['drugs','Drugs or controlled substances, including pseudo-drugs and paraphernalia'],
+  ['counterfeit','Counterfeit goods or products infringing intellectual property rights'],
+  ['unlicensedFi','Unlicensed or unauthorised financial institutions or services'],
+  ['gambling','Gambling without appropriate licence, including online gambling and betting'],
+  ['adult','Pornography, adult entertainment or obscene materials'],
+  ['lotteries','Unlicensed lotteries, sweepstakes or prize draws'],
+  ['anonymous','Anonymous financial products — anonymous e-wallets, prepaid cards'],
+  ['shell','Shell banks or companies with no significant operations or physical presence'],
+  ['piracy','Illegal media, pirated or copyrighted software'],
+  ['pyramid','Pyramid schemes, Ponzi schemes or get-rich-quick schemes'],
+  ['endangered','Trade in endangered species or products derived from them'],
+  ['sanctioned','Sanctioned countries, entities or individuals'],
+  ['metals','Precious metals, stones or high-value luxury goods'],
+  ['crypto','Unlicensed virtual asset or crypto services — unregulated exchanges, ICOs'],
+  ['marijuana','Marijuana or related substances where prohibited by law'],
+  ['other','Other illegal activity, fraud, or activity violating applicable law']
+];
+
+const PILL = "display:flex;align-items:center;gap:9px;padding:10px 17px;border-radius:999px;font:400 14px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;";
+const SPILL = "display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;";
+const CHIP = "padding:9px 16px;border-radius:999px;font:400 13.5px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;";
+
+class Component extends DCLogic {
+  state = {
+    step: 0, submitted: false, showLink: false, inviteOpen: false,
+    invites: {}, uploads: {}, missing: {}, seq: 0,
+    v: {
+      firstName: '', lastName: '', email: '', phone: '', telegram: '', whatsapp: '', otherMessenger: '', roles: [],
+      legalName: '', tradingName: '', entityType: '', country: '', regNumber: '', incDate: '', shareCapital: '', employees: '',
+      tradedPrev: '', previousNames: '', addr1: '', addr2: '', city: '', province: '', postcode: '', addrCountry: '',
+      operatingSame: '', opAddr: '', opCity: '', opCountry: '',
+      taxCountry: '', taxId: '', taxAdditional: '', taxOther: '',
+      licensed: '', regulator: '', licenceNo: '', licenceStatus: '',
+      description: '', industry: '', markets: [], hasPartners: '', partnerList: '',
+      custIndividuals: '', custSme: '', custLarge: '', custOther: '',
+      purposes: [], funds: [], cashPct: '', prevTurnover: '', monthlyAll: '', txAll: '', monthlyDbnk: '', txDbnk: '', minTx: '', maxTx: '',
+      otherAccounts: '', otherAccountsList: '',
+      structConfirm: '',
+      amlRegulated: '', mlro: '', amlProc: '', amlSup: '', amlFined: '', amlFinedDetail: '', amlOwners: '', amlOwnersDetail: '',
+      pep: '', pepDetail: '', negPress: '', negPressDetail: '', legalProc: '', legalProcDetail: '',
+      cashServices: '', cashServicesDetail: '', prohibitCountries: '', prohibitCountriesDetail: '',
+      changes: '', changesDetail: '', agents: '', agentsDetail: '', activities: [], noneApply: '',
+      cashier: '', checkoutDomains: '',
+      signName: '', signRole: '', signAgree: '', inviteEmail: ''
+    },
+    sites: [{ url: '', access: '', owned: '' }],
+    parties: []
+  };
+
+  setV(k, val) { this.setState(s => ({ v: Object.assign({}, s.v, { [k]: val }) })); }
+
+  toggleV(k, val) {
+    this.setState(s => {
+      const cur = s.v[k] || [];
+      const next = cur.indexOf(val) === -1 ? cur.concat([val]) : cur.filter(x => x !== val);
+      const extra = k === 'activities' && next.length ? { noneApply: '' } : {};
+      return { v: Object.assign({}, s.v, { [k]: next }, extra) };
+    });
+  }
+
+  onFieldChange = (e) => {
+    const t = e.target;
+    if (!t || !t.name) return;
+    if (t.type === 'file') {
+      const id = t.name.slice(4);
+      const f = t.files && t.files[0];
+      if (f) this.setState(s => ({ uploads: Object.assign({}, s.uploads, { [id]: f.name }), missing: Object.assign({}, s.missing, { [id]: false }) }));
+      return;
+    }
+    const row = t.closest ? t.closest('[data-row]') : null;
+    if (row && row.dataset.row === 'site') {
+      const i = Number(row.dataset.idx);
+      this.setState(s => ({ sites: s.sites.map((w, k) => k === i ? Object.assign({}, w, { [t.name]: t.value }) : w) }));
+      return;
+    }
+    if (row && row.dataset.row === 'party') {
+      const id = row.dataset.id;
+      this.setState(s => ({ parties: s.parties.map(p => p.id === id ? Object.assign({}, p, { [t.name]: t.value }) : p) }));
+      return;
+    }
+    this.setV(t.name, t.value);
+  };
+
+  newParty(kind) {
+    const n = this.state.seq + 1;
+    return {
+      id: 'p' + n, kind: kind, name: '', dob: '', nationality: '', residence: '',
+      entityKind: '', country: '', regNumber: '', parent: 'applicant', pct: '', votes: '',
+      capacities: [], pep: '', pepDetail: ''
+    };
+  }
+
+  onClick = (e) => {
+    const el = e.target.closest ? e.target.closest('[data-set],[data-toggle],[data-act]') : null;
+    if (!el) return;
+    const d = el.dataset;
+    if (d.set) { this.setV(d.set, this.state.v[d.set] === d.val ? '' : d.val); return; }
+    if (d.toggle) { this.toggleV(d.toggle, d.val); return; }
+    switch (d.act) {
+      case 'goto': this.setState({ step: Number(d.step), inviteOpen: false }); break;
+      case 'addSite': this.setState(s => ({ sites: s.sites.concat([{ url: '', access: '', owned: '' }]) })); break;
+      case 'removeSite': this.setState(s => ({ sites: s.sites.length > 1 ? s.sites.filter((w, i) => i !== Number(d.idx)) : s.sites })); break;
+      case 'setSite': {
+        const i = Number(d.idx);
+        this.setState(s => ({ sites: s.sites.map((w, k) => k === i ? Object.assign({}, w, { [d.field]: d.val }) : w) }));
+        break;
+      }
+      case 'addPerson': this.setState(s => ({ seq: s.seq + 1, parties: s.parties.concat([this.newParty('person')]) })); break;
+      case 'addEntity': this.setState(s => ({ seq: s.seq + 1, parties: s.parties.concat([this.newParty('entity')]) })); break;
+      case 'removeParty': this.setState(s => ({ parties: s.parties.filter(p => p.id !== d.id).map(p => p.parent === d.id ? Object.assign({}, p, { parent: 'applicant' }) : p) })); break;
+      case 'setParty': this.setState(s => ({ parties: s.parties.map(p => p.id === d.id ? Object.assign({}, p, { [d.field]: p[d.field] === d.val ? '' : d.val }) : p) })); break;
+      case 'toggleCapacity': this.setState(s => ({
+        parties: s.parties.map(p => {
+          if (p.id !== d.id) return p;
+          const cur = p.capacities || [];
+          return Object.assign({}, p, { capacities: cur.indexOf(d.val) === -1 ? cur.concat([d.val]) : cur.filter(x => x !== d.val) });
+        })
+      })); break;
+      case 'toggleMissing': this.setState(s => ({ missing: Object.assign({}, s.missing, { [d.id]: !s.missing[d.id] }) })); break;
+      case 'noneApply': this.setState(s => ({ v: Object.assign({}, s.v, { noneApply: s.v.noneApply === 'yes' ? '' : 'yes', activities: [] }) })); break;
+      case 'toggleCashier': this.setV('cashier', this.state.v.cashier === 'yes' ? '' : 'yes'); break;
+      case 'openInvite': this.setState({ inviteOpen: true }); break;
+      case 'sendInvite': {
+        const email = this.state.v.inviteEmail || 'your colleague';
+        const id = STEPS[this.state.step].id;
+        this.setState(s => ({ inviteOpen: false, invites: Object.assign({}, s.invites, { [id]: email }), v: Object.assign({}, s.v, { inviteEmail: '' }) }));
+        break;
+      }
+      case 'reset': this.setState({ submitted: false, step: 0 }); break;
+    }
+  };
+
+  toggleLink = () => this.setState(s => ({ showLink: !s.showLink }));
+  copyLink = () => { try { navigator.clipboard.writeText('https://dbnk.ca/apply/r/8F2Q-41KD'); } catch (err) {} };
+  back = () => this.setState(s => ({ step: Math.max(0, s.step - 1), inviteOpen: false }));
+  next = () => {
+    const s = this.state;
+    if (s.step === 8) {
+      if (this.allGaps() === 0) this.setState({ submitted: true });
+      return;
+    }
+    this.setState({ step: Math.min(8, s.step + 1), inviteOpen: false });
+  };
+
+  num(x) { const n = parseFloat(x); return isNaN(n) ? 0 : n; }
+  olderThanYear() {
+    if (!this.state.v.incDate) return false;
+    return (Date.now() - new Date(this.state.v.incDate).getTime()) > 365 * 24 * 3600 * 1000;
+  }
+  persons() { return this.state.parties.filter(p => p.kind === 'person'); }
+  entities() { return this.state.parties.filter(p => p.kind === 'entity'); }
+  childrenOf(id) { return this.state.parties.filter(p => p.parent === id); }
+
+  ubos() {
+    const walk = (party, factor, path) => {
+      const f = factor * (this.num(party.pct) / 100);
+      if (party.kind === 'person') return [{ id: party.id, name: party.name || 'Unnamed person', pct: f * 100, path: path }];
+      return this.childrenOf(party.id).reduce((acc, c) => acc.concat(walk(c, f, path.concat([party.name || 'holding company']))), []);
+    };
+    const rows = this.state.parties.filter(p => p.parent === 'applicant').reduce((acc, p) => acc.concat(walk(p, 1, [])), []);
+    const merged = {};
+    rows.forEach(r => {
+      if (!merged[r.id]) merged[r.id] = { name: r.name, pct: 0, path: r.path };
+      merged[r.id].pct += r.pct;
+    });
+    return Object.keys(merged).map(k => merged[k]).sort((a, b) => b.pct - a.pct);
+  }
+
+  requiredDocs() {
+    const v = this.state.v, out = [];
+    const add = (id, label, why, badge, because) => out.push({ id: id, label: label, why: why, badge: badge || 'Required', because: because || '' });
+    add('cert', 'Certificate of Incorporation', 'Confirms the company exists and its exact legal name.');
+    add('registry', 'Extract from the Register of Commerce', 'Must be issued within the last 3 months.');
+    add('articles', 'Articles and Memorandum of Association or By-Laws', 'Most recent version, including any amendments.');
+    add('directors', 'Certificate of Directors', 'Must be issued within the last 3 months.');
+    add('shareholders', 'Certificate of Shareholders', 'Must be issued within the last 3 months.');
+    add('regAddress', 'Certificate of Registered Address', 'Must be issued within the last 3 months.');
+    add('taxCert', 'Certificate of Tax Residency / Tax Registration', 'Issued by the national tax authority.');
+    add('principal', 'Proof of principal place of business', "Utility bill in the company's name from the last 3 months, or a rent agreement.");
+    add('accounts', 'Annual financial statements or audited accounts', 'Most recent 1–2 years.', this.olderThanYear() ? 'Required' : 'Conditional', this.olderThanYear() ? 'Required because the company is older than 12 months' : 'Only if the company is older than 12 months');
+    this.persons().forEach(p => {
+      const who = p.name || 'this person';
+      add('id_' + p.id, 'Photo ID — ' + who, 'Passport or national ID, all four corners visible.', 'Required', 'For a named person in your structure');
+      add('poa_' + p.id, 'Proof of address — ' + who, 'Utility bill or bank statement from the last 3 months.', 'Required', 'For a named person in your structure');
+    });
+    this.entities().forEach(p => {
+      add('ent_' + p.id, 'Incorporation documents — ' + (p.name || 'corporate shareholder'), 'We verify every company in the ownership chain.', 'Required', 'Corporate shareholder in your structure');
+    });
+    if (this.entities().length) add('chart', 'Ownership structure chart', 'Signed by a director, showing the full chain down to individuals.', 'Required', 'Because your structure has corporate layers');
+    if (v.amlRegulated === 'yes') add('amlPolicy', 'AML policy and procedures', 'The document your staff actually work from.', 'Required', 'Because the company is AML-regulated');
+    if (v.licensed === 'yes') add('licence', 'Financial services licence', 'The authorisation permitting this activity.', 'Required', 'Because you hold or need a licence');
+    if (v.otherAccounts === 'yes') add('statements', 'Bank statements — last 3 months', 'From your main existing account, showing normal activity.', 'Conditional', 'Because you hold accounts elsewhere');
+    if (v.cashier === 'yes') add('cashierDocs', 'Refund and delivery policy', 'Published on your checkout, required for card acceptance.', 'Required', 'Because you added Cashier');
+    return out;
+  }
+
+  skippedCount() {
+    const v = this.state.v;
+    let n = 0;
+    if (v.tradedPrev === 'no') n += 1;
+    if (v.operatingSame === 'yes') n += 3;
+    if (v.taxAdditional === 'no') n += 1;
+    if (v.licensed === 'no') n += 3;
+    if (v.amlRegulated === 'no') n += 5;
+    if (v.hasPartners === 'no') n += 1;
+    if (v.otherAccounts === 'no') n += 1;
+    GOV.forEach(q => { if (v[q[0]] === 'no') n += 1; });
+    return n;
+  }
+
+  gapsFor(id) {
+    const v = this.state.v, g = [];
+    const need = (ok, label) => { if (!ok) g.push(label); };
+    if (id === 'contact') {
+      need(v.firstName, 'First name'); need(v.lastName, 'Last name');
+      need(/.+@.+\..+/.test(v.email), 'A valid email address');
+      need(v.phone, 'Phone number'); need((v.roles || []).length, 'Your role in the company');
+    }
+    if (id === 'company') {
+      need(v.legalName, 'Legal company name'); need(v.entityType, 'Legal entity type');
+      need(v.country, 'Country of incorporation'); need(v.regNumber, 'Registration number');
+      need(v.incDate, 'Date of incorporation'); need(v.shareCapital, 'Registered share capital');
+      need(v.employees, 'Number of employees');
+      need(v.tradedPrev, 'Previous legal names question');
+      if (v.tradedPrev === 'yes') need(v.previousNames, 'The previous legal names');
+      need(v.addr1, 'Address line 1'); need(v.city, 'City / town'); need(v.postcode, 'Postal code'); need(v.addrCountry, 'Country');
+      need(v.operatingSame, 'Operating address question');
+      if (v.operatingSame === 'no') need(v.opAddr && v.opCity && v.opCountry, 'The operating address');
+      need(v.taxCountry, 'Country of tax residency'); need(v.taxId, 'VAT / tax ID / business number');
+      need(v.taxAdditional, 'Additional tax residency question');
+      if (v.taxAdditional === 'yes') need(v.taxOther, 'Additional tax residencies');
+      need(v.licensed, 'Financial services licence question');
+      if (v.licensed === 'yes') need(v.regulator && v.licenceNo && v.licenceStatus, 'Licence details');
+    }
+    if (id === 'profile') {
+      need((v.description || '').length >= 120, 'A description of at least 120 characters');
+      need(v.industry, 'Primary industry');
+      need(this.state.sites.some(w => w.url), 'At least one website or business profile');
+      this.state.sites.forEach((w, i) => {
+        if (w.url && !w.access) g.push('Login-required answer for website ' + (i + 1));
+        if (w.url && !w.owned) g.push('Domain ownership answer for website ' + (i + 1));
+      });
+      need((v.markets || []).length, 'Main business countries');
+      need(v.hasPartners, 'Known business partners question');
+      if (v.hasPartners === 'yes') need(v.partnerList, 'Your main counterparties');
+      const t = this.num(v.custIndividuals) + this.num(v.custSme) + this.num(v.custLarge) + this.num(v.custOther);
+      need(Math.round(t) === 100, 'Customer type breakdown must total 100% (now ' + Math.round(t) + '%)');
+      need((v.purposes || []).length, 'Purpose of opening the account');
+      need((v.funds || []).length, "Source of the entity's funds");
+      need(v.cashPct, 'Percentage of turnover in cash');
+      need(v.prevTurnover, "Previous year's turnover");
+      need(v.monthlyAll, 'Estimated monthly turnover — all accounts');
+      need(v.txAll, 'Monthly transactions — all accounts');
+      need(v.monthlyDbnk, 'Estimated monthly turnover via dbnk');
+      need(v.txDbnk, 'Monthly transactions via dbnk');
+      need(v.minTx, 'Minimum expected transaction'); need(v.maxTx, 'Maximum expected transaction');
+      need(v.otherAccounts, 'Accounts at other institutions question');
+      if (v.otherAccounts === 'yes') need(v.otherAccountsList, 'Which other institutions');
+    }
+    if (id === 'parties') { this.partyIssues().forEach(i => g.push(i)); }
+    if (id === 'structure') {
+      const direct = this.state.parties.filter(p => p.parent === 'applicant');
+      const total = direct.reduce((a, p) => a + this.num(p.pct), 0);
+      need(direct.length > 0, 'Owners of the applicant company');
+      need(Math.round(total) === 100, 'Direct holdings must total 100% (now ' + Math.round(total * 10) / 10 + '%)');
+      this.entities().forEach(e => { if (!this.childrenOf(e.id).length) g.push('Owners of ' + (e.name || 'a corporate shareholder')); });
+      need(v.structConfirm === 'yes', 'Confirmation that the structure is accurate');
+    }
+    if (id === 'aml') {
+      need(v.amlRegulated, 'Whether the business is AML-regulated');
+      if (v.amlRegulated === 'yes') {
+        need(v.mlro, 'Compliance officer / MLRO');
+        AML_PROG.forEach(q => {
+          need(v[q[0]], 'AML programme: ' + q[1].slice(0, 38) + '…');
+          if (q[2] && v[q[0]] === 'yes') need(v[q[2]], 'Details of the AML enforcement action');
+        });
+      }
+      GOV.forEach(q => {
+        need(v[q[0]], q[1].slice(0, 42) + '…');
+        if (v[q[0]] === 'yes') need(v[q[2]], 'Details for: ' + q[1].slice(0, 30) + '…');
+      });
+      need((v.activities || []).length > 0 || v.noneApply === 'yes', 'The restricted-activities question');
+    }
+    if (id === 'products') {
+      if (v.cashier === 'yes') need(v.checkoutDomains, 'Checkout domains for Cashier');
+    }
+    if (id === 'docs') {
+      this.requiredDocs().forEach(d => {
+        if (d.badge === 'Conditional') return;
+        if (!this.state.uploads[d.id] && !this.state.missing[d.id]) g.push(d.label);
+      });
+    }
+    if (id === 'declaration') {
+      need(v.signName, 'Your signature'); need(v.signRole, 'Your position');
+      need(v.signAgree === 'yes', 'Confirmation of the declaration');
+    }
+    return g;
+  }
+
+  partyIssues() {
+    const out = [];
+    const ps = this.state.parties;
+    if (!ps.some(p => p.kind === 'person' && (p.capacities || []).indexOf('director') !== -1)) out.push('No director has been added');
+    if (!ps.some(p => this.num(p.pct) > 0)) out.push('No shareholder or owner has been added');
+    ps.forEach((p, i) => {
+      const who = p.name || (p.kind === 'person' ? 'person ' + (i + 1) : 'entity ' + (i + 1));
+      if (!p.name) out.push((p.kind === 'person' ? 'Full name for person ' : 'Legal name for entity ') + (i + 1));
+      if (p.kind === 'person') {
+        if (!p.dob) out.push('Date of birth for ' + who);
+        if (!p.nationality) out.push('Nationality for ' + who);
+        if (!p.residence) out.push('Country of residence for ' + who);
+        if (!(p.capacities || []).length) out.push('Capacity for ' + who);
+        if (!p.pep) out.push('PEP answer for ' + who);
+        if (p.pep === 'yes' && !p.pepDetail) out.push('PEP details for ' + who);
+      } else {
+        if (!p.entityKind) out.push('Entity type for ' + who);
+        if (!p.country) out.push('Country of incorporation for ' + who);
+        if (!p.regNumber) out.push('Registration number for ' + who);
+      }
+    });
+    return out;
+  }
+
+  totalRequired(id) {
+    const counts = { contact: 5, company: 18, profile: 22, parties: 6, structure: 4, aml: 14, products: 1, docs: this.requiredDocs().filter(d => d.badge !== 'Conditional').length, declaration: 3 };
+    return Math.max(1, counts[id] || 1);
+  }
+  allGaps() { return STEPS.reduce((a, st) => a + this.gapsFor(st.id).length, 0); }
+
+  radio(current, opts, small) {
+    const base = small ? SPILL : PILL;
+    const dot = small ? 11 : 13;
+    return opts.map(o => {
+      const on = current === o[0];
+      return {
+        id: o[0], label: o[1],
+        style: base + 'border:1px solid ' + (on ? '#17362C' : '#E1DDD4') + ';background:' + (on ? '#F2F5F2' : '#FFF') + ';color:#1A1A17;',
+        dotStyle: 'width:' + dot + 'px;height:' + dot + 'px;border-radius:50%;display:block;flex:0 0 auto;border:1px solid ' + (on ? '#17362C' : '#C9C3B6') + ';background:' + (on ? '#17362C' : '#FFF') + ';box-shadow:' + (on ? 'inset 0 0 0 2.5px #FFF' : 'none') + ';'
+      };
+    });
+  }
+  yn(name, small) { return this.radio(this.state.v[name], [['yes', 'Yes'], ['no', 'No']], small); }
+  chips(key, list) {
+    const cur = this.state.v[key] || [];
+    return list.map(o => {
+      const on = cur.indexOf(o[0]) !== -1;
+      return { id: o[0], label: o[1], style: CHIP + 'border:1px solid ' + (on ? '#17362C' : '#E1DDD4') + ';background:' + (on ? '#14342B' : '#FFF') + ';color:' + (on ? '#F3F1EC' : '#1A1A17') + ';' };
+    });
+  }
+  checkbox(on, size) {
+    const px = size || 15;
+    return 'width:' + px + 'px;height:' + px + 'px;border-radius:4px;display:block;flex:0 0 auto;border:1px solid ' + (on ? '#17362C' : '#C9C3B6') + ';background:' + (on ? '#17362C' : '#FFF') + ';box-shadow:' + (on ? 'inset 0 0 0 3px #FFF' : 'none') + ';';
+  }
+  kindChip(kind) {
+    return 'padding:4px 10px;border-radius:999px;flex:0 0 auto;font:400 10.5px \'IBM Plex Mono\',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;background:' + (kind === 'person' ? '#F0EDE5' : '#EDF1EF') + ';color:' + (kind === 'person' ? '#75705F' : '#3F6656') + ';';
+  }
+
+  treeNode(p, depth) {
+    const kids = this.childrenOf(p.id);
+    return {
+      id: p.id, name: p.name || (p.kind === 'person' ? 'Unnamed person' : 'Unnamed entity'), pct: p.pct,
+      shortName: p.name || (p.kind === 'person' ? 'this person' : 'this company'),
+      kindLabel: p.kind === 'person' ? 'Person' : 'Entity', kindStyle: this.kindChip(p.kind),
+      hasChildren: kids.length > 0 && depth < 2,
+      needsOwners: p.kind === 'entity' && kids.length === 0,
+      children: depth < 2 ? kids.map(c => this.treeNode(c, depth + 1)) : []
+    };
+  }
+
+  renderVals() {
+    const s = this.state, v = s.v;
+    const id = STEPS[s.step].id;
+    const gaps = this.gapsFor(id);
+    const req = this.totalRequired(id);
+    const doneCount = Math.max(0, req - gaps.length);
+
+    const railSteps = STEPS.map((st, i) => {
+      const g = this.gapsFor(st.id).length;
+      const active = i === s.step;
+      const isDone = g === 0;
+      const invited = s.invites[st.id];
+      return {
+        idx: i, num: String(i + 1), label: st.label, isDone: isDone, showNum: !isDone,
+        meta: invited ? 'with ' + invited : (isDone ? 'complete' : g + ' open · ' + st.mins + ' min'),
+        style: 'width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:none;border-radius:10px;cursor:pointer;text-align:left;background:' + (active ? '#F0EDE5' : 'transparent') + ';color:#1A1A17;',
+        badgeStyle: 'width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border:1px solid ' + (isDone ? '#4C7C69' : (active ? '#14140F' : '#DAD4C7')) + ';background:' + (isDone ? '#4C7C69' : 'transparent') + ';color:' + (isDone ? '#FFF' : (active ? '#14140F' : '#9A9484')) + ';'
+      };
+    });
+
+    const totalReqAll = STEPS.reduce((a, st) => a + this.totalRequired(st.id), 0);
+    const gapsAll = this.allGaps();
+    const pct = Math.max(0, Math.round(((totalReqAll - gapsAll) / totalReqAll) * 100));
+    const minsLeft = STEPS.reduce((a, st) => a + (this.gapsFor(st.id).length ? st.mins : 0), 0);
+
+    const direct = s.parties.filter(p => p.parent === 'applicant');
+    const directTotal = direct.reduce((a, p) => a + this.num(p.pct), 0);
+    const totalOk = Math.round(directTotal) === 100;
+    const descLen = (v.description || '').length;
+    const custTotal = this.num(v.custIndividuals) + this.num(v.custSme) + this.num(v.custLarge) + this.num(v.custOther);
+    const custOk = Math.round(custTotal) === 100;
+
+    const parentOptionsFor = (p) => [{ id: 'applicant', label: (v.legalName || 'The applicant company') }]
+      .concat(this.entities().filter(e => e.id !== p.id).map(e => ({ id: e.id, label: e.name || 'Unnamed entity' })));
+
+    const docs = this.requiredDocs().map(d => {
+      const up = s.uploads[d.id];
+      const miss = !!s.missing[d.id];
+      return {
+        id: d.id, label: d.label, why: d.why, because: d.because, hasBecause: !!d.because,
+        badge: d.badge, missing: miss, showDrop: !miss,
+        badgeStyle: 'padding:4px 11px;border-radius:999px;font:400 10.5px \'IBM Plex Mono\',ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;background:' + (d.badge === 'Required' ? '#F7F2E8' : '#F2EFE8') + ';color:' + (d.badge === 'Required' ? '#8A6E38' : '#75705F') + ';',
+        cardStyle: 'border:1px solid ' + (up ? '#DCE5DF' : '#E9E5DC') + ';border-radius:13px;background:' + (up ? '#FBFCFB' : '#FFF') + ';padding:20px;',
+        missStyle: 'display:flex;align-items:center;gap:9px;border:none;background:none;padding:0;cursor:pointer;font:400 12.5px \'IBM Plex Sans\',system-ui,sans-serif;color:' + (miss ? '#17362C' : '#8A8578') + ';',
+        missDotStyle: this.checkbox(miss, 14),
+        dropStyle: 'margin-top:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px;border:1px dashed ' + (up ? '#B9CDC2' : '#DFDACF') + ';border-radius:11px;background:' + (up ? '#F6FAF7' : '#FCFBF8') + ';cursor:pointer;text-align:center;',
+        dropLabel: up ? up + ' — click to replace' : 'Click to upload or drag and drop files here'
+      };
+    });
+
+    const summary = STEPS.map((st, i) => {
+      const g = this.gapsFor(st.id);
+      const ok = g.length === 0;
+      return {
+        idx: i, label: st.label,
+        detail: ok ? 'Complete' : g.slice(0, 2).join(' · ') + (g.length > 2 ? ' + ' + (g.length - 2) + ' more' : ''),
+        tag: ok ? 'Done' : g.length + ' open',
+        style: 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid ' + (ok ? '#EEEAE1' : '#E4DCCB') + ';border-radius:12px;background:' + (ok ? '#FFF' : '#FDFBF5') + ';cursor:pointer;',
+        tagStyle: 'flex:0 0 auto;padding:4px 11px;border-radius:999px;font:400 11px \'IBM Plex Mono\',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;background:' + (ok ? '#F2F5F2' : '#F2EBDC') + ';color:' + (ok ? '#3F6656' : '#8A6E38') + ';'
+      };
+    });
+
+    const ubos = this.ubos();
+    const agreeOn = v.signAgree === 'yes';
+    const structOn = v.structConfirm === 'yes';
+    const cashierOn = v.cashier === 'yes';
+    const noneOn = v.noneApply === 'yes';
+    const issues = this.partyIssues();
+
+    return {
+      brandName: this.props.brandName || 'dbnk',
+      submitted: s.submitted, showForm: !s.submitted,
+      showLink: s.showLink, toggleLink: this.toggleLink, copyLink: this.copyLink,
+      onFieldChange: this.onFieldChange, onClick: this.onClick, next: this.next, back: this.back,
+      v: v, railSteps: railSteps,
+      progressStyle: 'position:absolute;left:0;top:0;bottom:0;background:#14342B;width:' + pct + '%;transition:width .35s ease;',
+      timeLeftLabel: this.props.showTimeEstimates === false ? (pct + '% complete') : (minsLeft > 0 ? 'About ' + minsLeft + ' min left · ' + pct + '% done' : 'Ready to submit'),
+      skipLabel: this.skippedCount() > 0 ? this.skippedCount() + ' questions were skipped because they do not apply to you.' : 'Questions adapt as you answer — you only see what applies to you.',
+
+      isContact: id === 'contact', isCompany: id === 'company', isProfile: id === 'profile',
+      isParties: id === 'parties', isStructure: id === 'structure', isAml: id === 'aml',
+      isProducts: id === 'products', isDocs: id === 'docs', isDeclaration: id === 'declaration',
+
+      roleOptions: this.chips('roles', ROLES),
+      countryOptions: this.chips('markets', COUNTRIES),
+      purposeOptions: this.chips('purposes', PURPOSES),
+      fundOptions: this.chips('funds', FUNDS),
+
+      rTradedPrev: this.yn('tradedPrev'), showPrevNames: v.tradedPrev === 'yes',
+      rOperatingSame: this.yn('operatingSame'), showOperatingAddr: v.operatingSame === 'no',
+      rTaxAdditional: this.yn('taxAdditional'), showTaxCountries: v.taxAdditional === 'yes',
+      rLicensed: this.yn('licensed'), showLicence: v.licensed === 'yes',
+
+      descCount: descLen + ' of 120 minimum characters',
+      descCountStyle: 'font:400 12px \'IBM Plex Mono\',ui-monospace,monospace;color:' + (descLen >= 120 ? '#4C7C69' : '#9A9484') + ';',
+      websites: s.sites.map((w, i) => ({
+        idx: i, url: w.url,
+        accessOptions: this.radio(w.access, [['yes', 'Yes'], ['no', 'No']], true),
+        ownedOptions: this.radio(w.owned, [['yes', 'Yes'], ['no', 'No']], true),
+        removeStyle: 'border:none;background:none;font:400 12.5px \'IBM Plex Sans\',system-ui,sans-serif;color:#9A9484;cursor:pointer;padding:6px 2px;visibility:' + (s.sites.length > 1 ? 'visible' : 'hidden') + ';'
+      })),
+      rPartners: this.yn('hasPartners'), showPartners: v.hasPartners === 'yes',
+      custTotalLabel: 'Total: ' + Math.round(custTotal) + '% — should add up to 100%',
+      custTotalStyle: 'font:400 12.5px \'IBM Plex Mono\',ui-monospace,monospace;color:' + (custOk ? '#4C7C69' : '#8A6E38') + ';',
+      rOtherAccounts: this.yn('otherAccounts'), showOtherAccounts: v.otherAccounts === 'yes',
+
+      noParties: s.parties.length === 0,
+      partyCards: s.parties.map((p, i) => ({
+        id: p.id, isPerson: p.kind === 'person', isEntity: p.kind === 'entity',
+        kindLabel: p.kind === 'person' ? 'Person' : 'Entity', kindStyle: this.kindChip(p.kind),
+        title: p.name || (p.kind === 'person' ? 'Person ' + (i + 1) : 'Entity ' + (i + 1)),
+        nameLabel: p.kind === 'person' ? 'Full legal name' : 'Legal entity name',
+        namePlaceholder: p.kind === 'person' ? 'As shown on passport' : 'As on its certificate of incorporation',
+        name: p.name, dob: p.dob, nationality: p.nationality, residence: p.residence,
+        entityKind: p.entityKind, country: p.country, regNumber: p.regNumber,
+        parent: p.parent, pct: p.pct, votes: p.votes,
+        parentOptions: parentOptionsFor(p),
+        capacityOptions: CAPACITIES.map(c => {
+          const on = (p.capacities || []).indexOf(c[0]) !== -1;
+          return { id: c[0], label: c[1], style: CHIP + 'border:1px solid ' + (on ? '#17362C' : '#E1DDD4') + ';background:' + (on ? '#14342B' : '#FFF') + ';color:' + (on ? '#F3F1EC' : '#1A1A17') + ';' };
+        }),
+        pepOptions: this.radio(p.pep, [['no', 'No'], ['yes', 'Yes']], true),
+        showPepDetail: p.pep === 'yes', pepDetail: p.pepDetail
+      })),
+      partyIssues: issues.map(t => ({ text: t })), hasPartyIssues: issues.length > 0,
+
+      companyLabel: v.legalName || 'Your company',
+      treeTop: direct.map(p => this.treeNode(p, 0)),
+      totalLabel: Math.round(directTotal * 10) / 10 + '% of shares allocated',
+      totalStyle: 'padding:6px 13px;border-radius:999px;font:400 12px \'IBM Plex Mono\',ui-monospace,monospace;background:' + (totalOk ? '#F2F5F2' : '#F2EBDC') + ';color:' + (totalOk ? '#3F6656' : '#8A6E38') + ';',
+      uboRows: ubos.map(u => {
+        const flag = u.pct >= 25;
+        return {
+          name: u.name, pct: (Math.round(u.pct * 10) / 10) + '%',
+          path: u.path.length ? 'via ' + u.path.join(' → ') : 'direct holding',
+          tag: flag ? 'UBO — documents needed' : 'Below 25%',
+          rowStyle: 'display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:15px 18px;border:1px solid ' + (flag ? '#DCE5DF' : '#EEEAE1') + ';border-radius:12px;background:' + (flag ? '#FBFCFB' : '#FFF') + ';',
+          tagStyle: 'padding:4px 11px;border-radius:999px;font:400 10.5px \'IBM Plex Mono\',ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;background:' + (flag ? '#F2F5F2' : '#F2EFE8') + ';color:' + (flag ? '#3F6656' : '#8A8578') + ';'
+        };
+      }),
+      noUbos: ubos.length === 0,
+      structConfirmStyle: 'margin-top:22px;display:flex;align-items:flex-start;gap:11px;padding:16px 18px;border-radius:12px;cursor:pointer;border:1px solid ' + (structOn ? '#17362C' : '#E1DDD4') + ';background:' + (structOn ? '#F2F5F2' : '#FFF') + ';color:#1A1A17;text-align:left;',
+      structConfirmDotStyle: this.checkbox(structOn, 16),
+
+      rAmlReg: this.yn('amlRegulated'), showAmlBlock: v.amlRegulated === 'yes',
+      amlProgQuestions: AML_PROG.map(q => ({
+        name: q[0], text: q[1], options: this.radio(v[q[0]], [['yes', 'Yes'], ['no', 'No']]),
+        showDetail: !!q[2] && v[q[0]] === 'yes', detailName: q[2] || '', detailValue: q[2] ? v[q[2]] : '', detailPlaceholder: q[3] || ''
+      })),
+      govQuestions: GOV.map(q => ({
+        name: q[0], text: q[1], options: this.radio(v[q[0]], [['yes', 'Yes'], ['no', 'No']]),
+        showDetail: v[q[0]] === 'yes', detailName: q[2], detailValue: v[q[2]], detailLabel: q[3], detailPlaceholder: q[4]
+      })),
+      activityOptions: ACTIVITIES.map(a => {
+        const on = (v.activities || []).indexOf(a[0]) !== -1;
+        return {
+          id: a[0], label: a[1],
+          style: 'display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;cursor:pointer;border:1px solid ' + (on ? '#17362C' : '#E9E5DC') + ';background:' + (on ? '#F7FAF8' : '#FFF') + ';color:#1A1A17;',
+          dotStyle: this.checkbox(on, 14) + 'margin-top:2px;'
+        };
+      }),
+      noneApplyStyle: 'display:flex;align-items:center;gap:11px;padding:14px 16px;border-radius:11px;cursor:pointer;border:1px solid ' + (noneOn ? '#17362C' : '#E9E5DC') + ';background:' + (noneOn ? '#F2F5F2' : '#FFF') + ';font:400 13.5px \'IBM Plex Sans\',system-ui,sans-serif;color:#1A1A17;text-align:left;',
+      noneApplyDotStyle: this.checkbox(noneOn, 15),
+
+      cashierOn: cashierOn,
+      cashierCardStyle: 'margin-top:16px;padding:22px;border:1px solid ' + (cashierOn ? '#17362C' : '#E9E5DC') + ';border-radius:13px;background:' + (cashierOn ? '#F7FAF8' : '#FFF') + ';display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;',
+      cashierBtnStyle: 'padding:10px 20px;border-radius:999px;cursor:pointer;font:500 13px \'IBM Plex Sans\',system-ui,sans-serif;border:1px solid ' + (cashierOn ? '#17362C' : '#DFDACF') + ';background:' + (cashierOn ? '#14342B' : '#FFF') + ';color:' + (cashierOn ? '#F3F1EC' : '#1A1A17') + ';',
+      cashierBtnLabel: cashierOn ? 'Added' : '+ Add',
+
+      docs: docs, docsHeading: docs.length + ' documents, based on your answers',
+      summary: summary,
+      agreeStyle: 'margin-top:20px;display:flex;align-items:center;gap:11px;padding:14px 18px;border-radius:999px;cursor:pointer;border:1px solid ' + (agreeOn ? '#17362C' : '#E1DDD4') + ';background:' + (agreeOn ? '#F2F5F2' : '#FFF') + ';color:#1A1A17;',
+      agreeDotStyle: this.checkbox(agreeOn, 16),
+
+      checklist: (gaps.length ? gaps : ['Nothing outstanding']).map(label => ({
+        label: label,
+        dotStyle: 'width:14px;height:14px;border-radius:50%;margin-top:3px;display:block;border:1px solid ' + (gaps.length ? '#C9A24A' : '#4C7C69') + ';background:' + (gaps.length ? '#FBF3E1' : '#4C7C69') + ';',
+        textStyle: 'font:400 13px/1.5 \'IBM Plex Sans\',system-ui,sans-serif;color:' + (gaps.length ? '#5A564C' : '#3F6656') + ';'
+      })),
+      checklistCount: gaps.length ? doneCount + ' of ' + req : 'all done',
+      stepClear: gaps.length === 0,
+
+      inviteOpen: s.inviteOpen, inviteClosed: !s.inviteOpen && !s.invites[id], inviteSent: !!s.invites[id],
+      inviteNote: s.invites[id] ? 'Shared with ' + s.invites[id] + '. They can edit this step only, and we will tell you when they are done.' : '',
+
+      backStyle: 'padding:13px 22px;border:1px solid #DFDACF;border-radius:999px;background:#FFF;font:500 14px \'IBM Plex Sans\',system-ui,sans-serif;color:#1A1A17;cursor:pointer;visibility:' + (s.step === 0 ? 'hidden' : 'visible') + ';',
+      nextLabel: s.step === 8 ? 'Submit application' : 'Save and continue',
+      showGapNote: gaps.length > 0 || (s.step === 8 && gapsAll > 0),
+      gapNote: s.step === 8 ? gapsAll + ' items still open across the form' : gaps.length + ' item' + (gaps.length === 1 ? '' : 's') + ' still open here',
+
+      statusSteps: [
+        ['Application received', 'Today, 14:02 · reference DBNK-2026-4417'],
+        ['Compliance review', 'In progress · analyst assigned'],
+        ['Verification call', 'Only if we need to clarify something'],
+        ['Account opened', 'Details and cards issued the same day']
+      ].map((t, i) => ({
+        label: t[0], note: t[1],
+        dotStyle: 'width:11px;height:11px;border-radius:50%;display:block;margin-top:5px;background:' + (i === 0 ? '#4C7C69' : '#FFF') + ';border:1px solid ' + (i === 0 ? '#4C7C69' : '#D6D0C4') + ';',
+        lineStyle: 'flex:1;width:1px;background:#E4E0D6;display:' + (i === 3 ? 'none' : 'block') + ';'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
